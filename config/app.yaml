@@ -1,0 +1,27 @@
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) EventScraper/1.0"
+request_timeout_sec: 10
+retry:
+  max_attempts: 2
+  backoff_sec: 1.5
+concurrency: 1
+sleep_between_requests_ms: 800
+csv:
+  output_dir: "extracted_results"
+  filename_pattern: "event_info_{datetime:%Y%m%d_%H%M%S}.csv"
+  encoding: "utf-8-sig"
+  delimiter: ","
+  quote: "minimal"     # all|minimal|none|nonnumeric
+  escapechar: ""
+  lineterminator: "CRLF"
+  header: true
+  columns:
+    - event_title
+    - event_date
+    - location
+    - description
+    - page_url
+    - extract_date
+    - site_name
+  null_value: ""
+  max_description_chars: 2000
+  normalize_whitespace: true

@@ -1,0 +1,50 @@
+{
+  "walkerplus.com": {
+    "list_page": {
+      "event_links": {
+        "selector": "a[href*='event']",
+        "attribute": "href",
+        "filter": "event/ar\\d+e\\d+"
+      }
+    },
+    "detail_page": {
+      "event_title": {"selector": "h1", "attribute": "text"},
+      "event_date": {"selector": "body", "attribute": "text", "regex": "\\d{4}年\\d{1,2}月\\d{1,2}日.*"},
+      "location":    {"selector": "p:contains('会場'), p:contains('場所'), p:contains('住所')", "attribute": "text"},
+      "description": {"selector": "meta[name='description']", "attribute": "content"}
+    }
+  },
+  "hyogo-tourism.jp": {
+    "list_page": {
+      "event_links": {"selector": "div.event-item a", "attribute": "href", "filter": "event/result/\\d+"}
+    },
+    "detail_page": {
+      "event_title": {"selector": "h2, h1", "attribute": "text"},
+      "event_date": {"selector": "body", "attribute": "text", "regex": "開催日.*"},
+      "location":    {"selector": "body", "attribute": "text", "regex": "開催場所.*"},
+      "description": {"selector": "div, meta[name='description']", "attribute": "text"}
+    }
+  },
+  "iko-yo.net": {
+    "list_page": {
+      "event_links": {"selector": "a[href*='/events/']", "attribute": "href", "filter": "events/\\d+"}
+    },
+    "detail_page": {
+      "event_title": {"selector": "h1", "attribute": "text"},
+      "event_date": {"selector": "body", "attribute": "text", "regex": "\\d{4}年\\d{1,2}月\\d{1,2}日.*"},
+      "location":    {"selector": "body", "attribute": "text", "regex": "(場所の住所|会場|場所|住所).*"},
+      "description": {"selector": "meta[name='description']", "attribute": "content"}
+    }
+  },
+  "default": {
+    "list_page": {
+      "event_links": {"selector": "a[href*='event']", "attribute": "href", "filter": "event"}
+    },
+    "detail_page": {
+      "event_title": {"selector": "h1, title", "attribute": "text"},
+      "event_date": {"selector": "body", "attribute": "text", "regex": "\\d{4}年\\d{1,2}月\\d{1,2}日.*"},
+      "location":    {"selector": "p:contains('会場'), p:contains('場所'), p:contains('住所')", "attribute": "text"},
+      "description": {"selector": "meta[name='description'], p", "attribute": "content"}
+    }
+  }
+}
